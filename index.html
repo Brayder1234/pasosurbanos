@@ -266,6 +266,7 @@ body.navhide .toolbar{top:0}
 .pc .pb u{font:500 13.5px var(--fb);text-decoration-thickness:1.5px;text-underline-offset:4px}
 .pc .pb .sz{font:400 13px var(--fb);color:var(--mute);white-space:nowrap}
 .pc .pb.na u{color:var(--mute)}
+body.vivo .pc,body.vivo .pc .media img{transition:none!important}
 .skel .media{animation:none}
 @keyframes sk{from{background-position:120% 0}to{background-position:-120% 0}}
 .skel .ln{height:12px;border-radius:6px;background:var(--card);margin-top:12px;width:70%}
@@ -1021,7 +1022,7 @@ function tick(){
 setInterval(tick,1000);
 
 /* ---------- catálogo (viene de la plataforma) ---------- */
-let PRODUCTS=[], byId={}, EXTRAS=[], exById={}, CAT_OK=false;
+let PRODUCTS=[], byId={}, EXTRAS=[], exById={}, CAT_OK=false, CAT_TS=0;   // CAT_TS = «actualizado» del catálogo que se está mostrando
 const CAT_KEY='pu_cat_v2';
 function sizeItemsOf(p){const b=p.b||null, talla=b&&/talla/i.test(b.tipo||'')?b:null;let s=talla?talla.items.slice():[];if(s.length&&s.every(z=>isNum(z.nombre)))s.sort((x,y)=>x.nombre-y.nombre);return {talla,opt:b&&!talla?b:null,s}}
 function normalize(p,i){
@@ -1033,10 +1034,10 @@ function normalize(p,i){
     photos:photos.length?photos:[LOGO_K],thumb:p.th?imgUrl(p.th):(photos[0]||LOGO_K),rank:i,agotado:!!p.agotado,proximo:!(p.precio>0),propio:!!p.propio,
     a:p.a||null,opt,sizeItems,sizes:names,nums,gender,shoe:nums.length>0&&nums.every(n=>n>=20&&n<=50)};
 }
-function applyCatalog(j){PRODUCTS=(j.productos||[]).map(normalize);byId=Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));
+function applyCatalog(j){CAT_TS=Date.parse(j&&j.actualizado)||0;PRODUCTS=(j.productos||[]).map(normalize);byId=Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));
   EXTRAS=(j.extras||[]).filter(e=>e&&e.id&&e.precio>0);exById=Object.fromEntries(EXTRAS.map(e=>[e.id,e]));CAT_OK=true}
-async function fetchCatalog(){const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),9000);
-  try{const r=await fetch(`${API}/catalog?seccion=${encodeURIComponent(SECCION)}`,{signal:ctl.signal});if(!r.ok)throw 0;const j=await r.json();if(!j||!j.ok||!Array.isArray(j.productos))throw 0;store.set(CAT_KEY,j);return j}
+async function fetchCatalog(fresco){const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),9000);
+  try{const r=await fetch(`${API}/catalog?seccion=${encodeURIComponent(SECCION)}`,{signal:ctl.signal,cache:fresco?'no-cache':'default'});if(!r.ok)throw 0;const j=await r.json();if(!j||!j.ok||!Array.isArray(j.productos))throw 0;store.set(CAT_KEY,j);return j}
   catch(e){return null}finally{clearTimeout(t)}}
 const full=p=>{const n=norm(p.name),b=norm(p.brand),w=n.split(' ')[0];return n.startsWith(b)||n.startsWith('air jordan')||b===w+'s'?p.name:p.brand+' '+p.name};   // «Camisas» + «Camisa…» no se repite
 const sizeLabel=p=>{const n=p.nums;return n.length?(Math.min(...n)===Math.max(...n)?String(n[0]):Math.min(...n)+'–'+Math.max(...n)):''};
@@ -1116,6 +1117,7 @@ function closeLayer(flag){const s=history.state||{};if(s[flag]&&s.__pushed&&s.__
 function openLayer(patch){const s={...(history.state||{}),...patch};s.__pushed=[...((history.state||{}).__pushed||[]),...Object.keys(patch)];history.pushState(s,'',urlFor(s));sync(s)}
 addEventListener('popstate',e=>sync(e.state||{}));
 let afterClose=null;   // acción pendiente para cuando ya no quede ninguna capa abierta (p. ej. ir a una categoría desde el menú)
+let catPend=null;      // catálogo nuevo que llegó mientras la bolsa, los filtros o «Encuentra tu talla» estaban abiertos
 function sync(s){
   if(s.pv){if(UI.pv!==s.pv)showProduct(s.pv)}else if(UI.pv)hideProduct();
   if(s.bag&&!UI.bag)showBag();else if(!s.bag&&UI.bag)hideBag();
@@ -1123,7 +1125,8 @@ function sync(s){
   if(s.mn&&!UI.mn)showMenu();else if(!s.mn&&UI.mn)hideMenu();
   if(s.tf&&!UI.tf)showTF();else if(!s.tf&&UI.tf)hideTF();
   const any=!!(s.pv||s.bag||s.fs||s.mn||s.tf);any?lockBody():unlockBody();$('#ov').classList.toggle('on',!!(s.bag||s.fs||s.mn||s.tf));onScroll();
-  if(!any&&afterClose){const f=afterClose;afterClose=null;setTimeout(f,40)}}
+  if(!any&&afterClose){const f=afterClose;afterClose=null;setTimeout(f,40)}
+  if(catPend&&!(s.bag||s.fs||s.tf)){const j=catPend;catPend=null;setTimeout(()=>{if((Date.parse(j.actualizado)||0)>CAT_TS)aplicarVivo(j)},80)}}
 let lockY=0;
 function lockBody(){if(document.body.classList.contains('lock'))return;lockY=scrollY;document.body.style.top=-lockY+'px';document.body.classList.add('lock')}
 function unlockBody(){if(!document.body.classList.contains('lock'))return;document.body.classList.remove('lock');document.body.style.top='';const h=document.documentElement;h.style.scrollBehavior='auto';scrollTo(0,lockY);h.style.scrollBehavior=''}
@@ -1593,6 +1596,36 @@ const cached=store.get(CAT_KEY,null);
 if(cached&&cached.ok&&Array.isArray(cached.productos)&&cached.productos.length){applyCatalog(cached);refreshAll()}else{renderGrid(false);renderBag()}
 fetchCatalog().then(j=>{if(j){const sg=x=>x.productos.map(p=>p.id+':'+p.precio+':'+(p.antes||0)).join();const changed=!cached||j.actualizado!==cached.actualizado||!CAT_OK||sg(j)!==sg(cached);applyCatalog(j);if(changed)refreshAll()}
   else if(!CAT_OK){CAT_OK=true;PRODUCTS=[];pendingPV=null;renderGrid(false);renderBag()}});
+
+/* ---------- catálogo en vivo (dic-2026): lo que se guarda en Billon aparece solo, sin recargar la página ----------
+   Revisa al volver a la pestaña o a la app, y cada 30 s mientras la página está a la vista. */
+let vivoBusy=false,vivoUlt=Date.now();
+function sinParpadeo(){document.body.classList.add('vivo');$$('#grid .pc').forEach(c=>c.classList.add('in'));
+  $$('#grid .media img').forEach(i=>{if(i.complete&&i.naturalWidth)i.classList.add('ok')});   // fotos ya descargadas: visibles sin desvanecer
+  setTimeout(()=>document.body.classList.remove('vivo'),1200)}
+// la ficha abierta se vuelve a dibujar con los datos nuevos sin perder talla, opción, cantidad ni la foto que se estaba viendo
+function refrescarFicha(id){const pv=$('#pv'),y=pv.scrollTop,sl=$('#pgSl'),x=sl?sl.scrollLeft:0,prev={...sel};
+  pv.classList.add('nt');showProduct(id);pv.scrollTop=y;
+  ['size','opt','vr'].forEach(g=>{const it=prev[g];if(!it||!it.id)return;const b=$(`#pSz .sbtn[data-g="${g}"][data-id="${CSS.escape(it.id)}"]`);if(b&&!b.disabled)b.click()});
+  if(prev.q>1&&$('#pQty')){sel.q=prev.q;$('#pQty span').textContent=prev.q}
+  const s2=$('#pgSl');if(s2&&x){s2.style.scrollBehavior='auto';s2.scrollLeft=x;s2.style.scrollBehavior=''}
+  setTimeout(()=>pv.classList.remove('nt'),60)}
+function aplicarVivo(j){const id=UI.pv,antes=id&&byId[id]?JSON.stringify(byId[id]):'',n=SHOWN,y=scrollY,libre=!document.body.classList.contains('lock');
+  applyCatalog(j);refreshAll();
+  while(SHOWN<n&&SHOWN<LIST.length)appendPage();   // mismos modelos cargados que antes: la página no se encoge ni salta
+  sinParpadeo();
+  if(libre&&Math.abs(scrollY-y)>1){const h=document.documentElement;h.style.scrollBehavior='auto';scrollTo(0,y);h.style.scrollBehavior=''}
+  if(id&&UI.pv===id){if(!byId[id]){closeLayer('pv');toast('Este modelo ya no está disponible')}else if(JSON.stringify(byId[id])!==antes)refrescarFicha(id)}}
+async function vivo(){if(vivoBusy||document.hidden||!CAT_OK)return;vivoBusy=true;vivoUlt=Date.now();
+  try{const j=await fetchCatalog(true);if(!j||j.partial||(Date.parse(j.actualizado)||0)<=CAT_TS)return;
+    if(UI.bag||UI.fs||UI.tf){catPend=j;return}
+    catPend=null;aplicarVivo(j)}catch(e){}finally{vivoBusy=false}}
+let vivoTs=[];
+const alVolver=()=>{if(document.hidden)return;if(Date.now()-vivoUlt>=1000)vivo();   // «focus» y «visibilitychange» llegan juntos: una sola consulta
+  vivoTs.forEach(clearTimeout);vivoTs=[5000,11000].map(ms=>setTimeout(vivo,ms))};   // 2.ª y 3.ª mirada: por si Billon aún se estaba poniendo al día
+document.addEventListener('visibilitychange',alVolver);addEventListener('focus',alVolver);addEventListener('pageshow',e=>{if(e.persisted)alVolver()});
+setInterval(()=>{if(Date.now()-vivoUlt>=25000)vivo()},30000);
+setTimeout(vivo,6000);
 onScroll();
 </script>
 </body>
