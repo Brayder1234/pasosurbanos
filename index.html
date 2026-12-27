@@ -1074,7 +1074,8 @@ function normalize(p,i){
     photos:photos.length?photos:[LOGO_K],thumb:est[0]||(p.th?imgUrl(p.th):(photos[0]||LOGO_K)),rank:i,agotado:!!p.agotado,proximo:!(p.precio>0),propio:!!p.propio,
     a:p.a||null,opt,sizeItems,sizes:names,nums,gender,shoe:nums.length>0&&nums.every(n=>n>=20&&n<=50)};
 }
-function applyCatalog(j){CAT_TS=Date.parse(j&&j.actualizado)||0;PRODUCTS=(j.productos||[]).map(normalize).filter(p=>!p.agotado&&!(p.sizeItems.length&&p.sizeItems.every(z=>z.agotado)));   // los agotados no se muestranbyId=Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));
+function applyCatalog(j){CAT_TS=Date.parse(j&&j.actualizado)||0;PRODUCTS=(j.productos||[]).map(normalize).filter(p=>!p.agotado&&!(p.sizeItems.length&&p.sizeItems.every(z=>z.agotado)));   // los agotados no se muestran
+  byId=Object.fromEntries(PRODUCTS.map(p=>[p.id,p]));
   EXTRAS=(j.extras||[]).filter(e=>e&&e.id&&e.precio>0);exById=Object.fromEntries(EXTRAS.map(e=>[e.id,e]));CAT_OK=true}
 async function fetchCatalog(fresco){const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),9000);
   try{const r=await fetch(`${API}/catalog?seccion=${encodeURIComponent(SECCION)}`,{signal:ctl.signal,cache:fresco?'no-cache':'default'});if(!r.ok)throw 0;const j=await r.json();if(!j||!j.ok||!Array.isArray(j.productos))throw 0;store.set(CAT_KEY,j);return j}
