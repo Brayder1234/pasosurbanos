@@ -57,8 +57,12 @@ section{position:relative;scroll-margin-top:calc(var(--navh) + 10px)}
 .btn:active{transform:scale(.97)}
 .btn svg{width:18px;height:18px;flex:none;transition:transform .45s var(--ease)}
 @media(hover:hover){.btn:hover svg.ar{transform:translateX(4px)}}
-.btn-w,.btn-g{background:var(--ink);color:#fff}
-@media(hover:hover){.btn-w:hover,.btn-g:hover{background:#3d3d3f}}
+.btn-w{background:var(--ink);color:#fff}
+@media(hover:hover){.btn-w:hover{background:#3d3d3f}}
+/* botón de compra: azul liso */
+.btn-g{background:#1a56db;color:#fff;font-weight:600}
+@media(hover:hover){.btn-g:hover{background:#1646b8}}
+.btn-g:focus-visible{outline-color:#1a56db}
 .btn-o{background:#fff;color:var(--ink);border-color:var(--line2)}
 @media(hover:hover){.btn-o:hover{border-color:var(--ink)}}
 .btn[disabled]{opacity:.5;pointer-events:none}
@@ -465,6 +469,11 @@ body.hasbar .bagbar{transform:none;visibility:visible;box-shadow:0 14px 40px rgb
 .pcod{display:flex;gap:9px;align-items:flex-start;margin-top:10px;font:400 14px/1.45 var(--fb);color:var(--ink2)}
 .pcod svg{width:19px;height:19px;flex:none;margin-top:1px;color:var(--ink)}
 .pcod b{color:var(--ink);font-weight:600}
+.cfalta{display:grid;gap:9px;padding:13px 14px;margin-bottom:12px;border-radius:12px;background:#fdecec;font:500 14px/1.4 var(--fb)}
+.cfalta b{font-weight:700}.cfalta b:last-of-type{color:var(--sale)}
+.cfalta .bar{height:6px;border-radius:9px;background:rgba(229,20,31,.15);overflow:hidden}
+.cfalta .bar i{display:block;height:100%;border-radius:9px;background:var(--sale)}
+.cfalta button{justify-self:start;font:600 13.5px var(--fb);text-decoration:underline;text-underline-offset:3px}
 .combo-tip{padding:13px 16px;border-radius:12px;background:#fdecec;color:var(--ink);font:500 14.5px/1.45 var(--fb)}
 .combo-tip b{color:var(--sale);font-weight:700}
 .cdl{display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:12px;background:var(--bg2);color:var(--ink);font:500 14px var(--fb)}
@@ -497,11 +506,15 @@ body.hasbar .bagbar{transform:none;visibility:visible;box-shadow:0 14px 40px rgb
 .sgrp.bad .sbtns{animation:shake .45s}
 .sgrp.bad .sbtn:not(:disabled){border-color:var(--bad)}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.pocas{display:flex;align-items:center;gap:9px;margin-bottom:12px;font:600 14px var(--fb);color:var(--sale)}
+.pocas i{width:8px;height:8px;border-radius:50%;background:var(--sale);box-shadow:0 0 0 0 rgba(229,20,31,.5);animation:latido 1.6s infinite}
+@keyframes latido{70%{box-shadow:0 0 0 8px rgba(229,20,31,0)}100%{box-shadow:0 0 0 0 rgba(229,20,31,0)}}
+@media(prefers-reduced-motion:reduce){.pocas i{animation:none}}
 .pacts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
-.pacts .btn{height:58px;border-radius:12px;font-size:16px}
+.pacts .btn{height:62px;border-radius:14px;font-size:16px}
 #pBuy{font-weight:600;letter-spacing:.02em}
 #pAdd{grid-column:1/-1}
-.qty{display:inline-flex;align-items:center;height:58px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.qty{display:inline-flex;align-items:center;height:62px;border:1.5px solid var(--line);border-radius:14px;background:#fff}
 .qty button{width:44px;height:100%;font-size:20px;color:var(--ink);border-radius:12px}
 .qty span{min-width:20px;text-align:center;font:600 16px var(--fb);font-variant-numeric:tabular-nums}
 .ppay{display:grid;justify-items:center;gap:9px;text-align:center}
@@ -509,6 +522,11 @@ body.hasbar .bagbar{transform:none;visibility:visible;box-shadow:0 14px 40px rgb
 .pchips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .pchips span{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px;border:1px solid var(--line);border-radius:8px;font:600 12.5px var(--fb);background:#fff}
 .pchips svg{width:17px;height:17px}
+.trust{list-style:none;display:grid;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.trust li{display:flex;align-items:center;gap:14px;padding:13px 16px;font:400 13px/1.35 var(--fb);color:var(--mute)}
+.trust li+li{border-top:1px solid var(--line)}
+.trust li>svg{width:22px;height:22px;flex:none;color:var(--ink)}
+.trust b{display:block;font:600 14.5px/1.3 var(--fb);color:var(--ink)}
 .facts{list-style:none;display:grid;gap:9px}
 .facts li{display:flex;gap:10px;font-size:15px;line-height:1.45;color:var(--ink2)}
 .facts li svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--ink)}
@@ -539,7 +557,8 @@ body.hasbar .bagbar{transform:none;visibility:visible;box-shadow:0 14px 40px rgb
 .pv-bar .pp b.sale{color:var(--sale)}
 .pv-bar .pp small{font:500 12px var(--fb);color:var(--mute);white-space:nowrap}
 .pv-bar .ib{flex:none;width:52px;height:52px;border:1.5px solid var(--line);border-radius:12px}
-.pv-bar .btn{flex:1;height:52px;padding:0 14px;font-size:15.5px;border-radius:12px;font-weight:600}
+.pv-bar .btn{flex:1;height:54px;padding:0 14px;font-size:15.5px;border-radius:14px;font-weight:700}
+
 @media(max-width:860px){
   .pv-in{grid-template-columns:minmax(0,1fr);padding:4px var(--pad) 10px;gap:16px}
   .pg{position:relative;top:0}
@@ -1245,14 +1264,17 @@ function factsOf(p){const f=[];
   const av=p.sizeItems.filter(z=>!z.agotado).map(z=>z.nombre);
   if(av.length)f.push((p.shoe?'Tallas disponibles: ':'Disponible en: ')+av.join(', '));
   return f}
+// escasez real: solo aparece si ya se agotaron tallas y quedan 3 o menos
+const pocas=p=>{const t=p.sizeItems.length,a=p.sizeItems.filter(z=>!z.agotado).length;return t>3&&a>0&&a<=3?`<div class="pocas"><i></i>${a===1?'¡Queda solo 1 talla disponible!':`Quedan solo ${a} tallas disponibles`}</div>`:''};
+const ctaHTML=()=>'Comprar ahora';
 const needTxt=p=>p.sizeItems.length?'Elige tu talla':(p.opt||p.a)?'Elige una opción':'';
 function productHTML(p){const t=tagOf(p);const groups=p.sizeItems.length?sizeGroups(p):[];
   const grp=(key,lab,arr)=>`<div>${lab?`<small>${esc(lab)}</small>`:''}<div class="sbtns">${arr.map(z=>`<button type="button" class="sbtn" data-g="${key}" data-id="${esc(z.id)}" ${z.agotado?'disabled aria-disabled="true"':''}>${esc(z.nombre)}</button>`).join('')}</div></div>`;
   let opts='';if(groups.length)opts+=groups.map(([l,a])=>grp('size',groups.length>1?l:'',a)).join('');if(p.opt)opts+=grp('opt',p.opt.tipo,p.opt.items);if(p.a)opts+=grp('vr',p.a.tipo||'Opción',p.a.items);
   const need=p.sizeItems.length?'tu talla':'una opción';const ok=!p.proximo&&!p.agotado;const n=p.photos.length;
   const e1=envioCalc(1,p.price);const sib=siblings(p);const facts=factsOf(p);
-  const first=needTxt(p)||`Pedir ahora ${ICON.arrow}`;
-  return `<div class="pv-top"><button class="back" id="pvBack" aria-label="Volver al catálogo">${ICON.back}<span>Volver</span></button><span class="tt">${esc(full(p))}</span>
+  const first=ctaHTML(p,null);
+  return `<div class="pv-top"><button class="back" id="pvBack" aria-label="Volver al catálogo">${ICON.back}<span>Volver</span></button><span class="tt">${esc(p.name)}</span>
       <button class="ib" id="pvShare" aria-label="Compartir">${ICON.share}</button><button class="ib bagb" id="pvBag" aria-label="Abrir bolsa">${ICON.bag}<span class="n bagN"></span></button></div>
     <div class="pv-in">
       <div class="pg"><div class="pg-main"><div class="pg-sl" id="pgSl">${p.photos.map((s,i)=>`<img src="${esc(i?PX:p.thumb)}" alt="${esc(full(p))} — foto ${i+1}" ${i?'':`fetchpriority="high" id="pgFirst" style="background-image:url('${esc(p.thumb)}')"`}>`).join('')}</div>
@@ -1262,22 +1284,21 @@ function productHTML(p){const t=tagOf(p);const groups=p.sizeItems.length?sizeGro
       <div class="pi"><div class="pcard">
         <div>${t?`<div class="bdg"><span class="badge ${t[1]}">${esc(t[0])}</span></div>`:''}
           <h1>${esc(p.name)}</h1></div>
-        <div><div class="pz"><b id="pPrice"${p.before?' class="sale"':''}>${p.proximo?'Muy pronto':fmt(p.price)}</b>${p.before?`<s>${fmt(p.before)}</s><em class="save">Ahorra ${pct(p)}%</em>`:''}</div>
+        <div><div class="pz"><b id="pPrice"${p.before?' class="sale"':''}>${p.proximo?'Muy pronto':fmt(p.price)}</b>${p.before?`<s>${fmt(p.before)}</s><em class="save">Ahorras ${fmt(p.before-p.price)}</em>`:''}</div>
           ${ok?'<div class="pcod" id="pCodL"></div>':''}</div>
         ${p.combo&&ok?`<div class="combo-tip">Llévate <b>${p.combo.n} por ${fmt(p.combo.total)}</b> · ahorras ${fmt(p.price*p.combo.n-p.combo.total)}. Agrega ${p.combo.n} pares a tu bolsa.</div>`:''}
         ${p.before?`<div class="cdl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>La oferta termina en <b data-cd="${p.until}"></b></div>`:''}
         ${sib.length?`<div class="sib"><small>Otros colores <b>${sib.length+1}</b></small><div class="sibs">${[p,...sib].map(x=>`<button type="button" data-pid="${esc(x.id)}" class="${x===p?'on':''}${x.agotado?' ag':''}" aria-label="${esc(full(x))}${x.agotado?' (agotado)':''}" title="${esc(x.name)}${x.agotado?' · agotado':''}"><img src="${esc(x.thumb)}" alt="" loading="lazy"></button>`).join('')}</div></div>`:''}
-        ${opts&&ok?`<div id="pSzW"><div class="lab"><span>${p.sizeItems.length?'Talla':'Opción'}: <b id="pSzN">${needTxt(p)}</b></span>${p.sizeItems.length&&p.shoe?`<button type="button" id="pGuide">${ICON.ruler}Guía de tallas</button>`:''}</div><div class="sgrp" id="pSz">${opts}<span class="hint">Selecciona ${need} para continuar</span></div></div>`:''}
+        ${opts&&ok?`<div id="pSzW">${pocas(p)}<div class="lab"><span>${p.sizeItems.length?'Talla':'Opción'}: <b id="pSzN">${needTxt(p)}</b></span>${p.sizeItems.length&&p.shoe?`<button type="button" id="pGuide">${ICON.ruler}Guía de tallas</button>`:''}</div><div class="sgrp" id="pSz">${opts}<span class="hint">Selecciona ${need} para continuar</span></div></div>`:''}
         ${ok?`<div class="pacts" id="pActs"><div class="qty" id="pQty"><button type="button" data-q="-1" aria-label="Menos">−</button><span>1</span><button type="button" data-q="1" aria-label="Más">+</button></div><button class="btn btn-g" id="pBuy">${first}</button><button class="btn btn-o" id="pAdd">${ICON.bagPlus}Agregar a la bolsa</button></div>
-          <div class="ppay"><small>Pagas en efectivo al recibir en Barranquilla y Soledad</small><div class="pchips"><span>${ICON.cash}Contraentrega</span><span>${ICON.bank}Transferencia · otras ciudades</span></div></div>`
+          <ul class="trust"><li>${ICON.cash}<span><b>Pagas al recibir</b>En efectivo, en Barranquilla y Soledad</span></li><li>${ICON.truck}<span><b>Envíos a toda Colombia</b>Otras ciudades: pago por transferencia</span></li><li>${ICON.chat}<span><b>Confirmamos por WhatsApp</b>Desde nuestro número oficial</span></li></ul>`
           :`<div class="cod">${ICON.chat}<span>${p.proximo?'<b>Este modelo llega pronto.</b> Escríbenos y te avisamos apenas esté disponible.':'<b>Agotado por ahora.</b> Escríbenos y te avisamos cuando vuelva.'}</span></div>`}
         ${facts.length?`<ul class="facts">${facts.map(f=>`<li>${ICON.check}<span>${esc(f)}</span></li>`).join('')}</ul>`:''}
-        <div class="ptiles"><div>${ICON.cash}<span>Pagas al recibir</span></div><div>${ICON.chat}<span>Confirmamos por WhatsApp</span></div><div>${ICON.truck}<span>Envíos a toda Colombia</span></div></div>
         <a class="ask" target="_blank" rel="noopener" href="${waLink(`Hola Korven \u{1F44B} Tengo una pregunta sobre ${full(p)}${p.color?' ('+p.color+')':''}: ${CONFIG.sitio}/?p=${encodeURIComponent(p.id)}`)}">${ICON.wa}<span>¿Dudas con este modelo? <u>Pregúntanos por WhatsApp</u></span></a>
         <div class="accs">
           <details class="acc"><summary>Detalles del producto<i>${ICON.plus}</i></summary><div class="ab"><dl class="dtl"><dt>Marca</dt><dd>${esc(p.brand)}</dd><dt>Modelo</dt><dd>${esc(p.name)}</dd>${p.color?`<dt>Color</dt><dd>${esc(cap(p.color))}</dd>`:''}${p.shoe?`<dt>Para</dt><dd>${p.gender==='Unisex'?'Mujer y hombre':esc(p.gender)}</dd>`:''}${p.sizes.length?`<dt>Tallas</dt><dd>${esc(p.sizes.join(', '))}</dd>`:''}</dl>${p.desc?`<p style="margin-top:12px">${esc(p.desc)}</p>`:''}</div></details>
           ${ok?`<details class="acc" id="pShipAcc"><summary>Envíos y entrega<i>${ICON.plus}</i></summary><div class="ab"><b>Barranquilla y Soledad:</b> domicilio de ${fmt(ENVIO.domicilio.baq.precio)} y ${fmt(ENVIO.domicilio.sol.precio)}, y pagas al domiciliario cuando recibes. <b>Otras ciudades:</b> enviamos por transportadora con pago anticipado por transferencia. Calcula tu envío:<div class="pship">${shipHTML(e1)}</div></div></details>`:''}
-          <details class="acc"><summary>Cómo funciona el pedido<i>${ICON.plus}</i></summary><div class="ab"><div class="mini-steps"><div><i>1</i>Elige tu talla y toca «Pedir ahora»</div><div><i>2</i>Escribe tus datos de entrega (sin pagar en la web)</div><div><i>3</i>Barranquilla y Soledad: pagas al recibir. Otras ciudades: transferencia antes del envío</div></div></div></details>
+          <details class="acc"><summary>Cómo funciona el pedido<i>${ICON.plus}</i></summary><div class="ab"><div class="mini-steps"><div><i>1</i>Elige tu talla y toca «Comprar ahora»</div><div><i>2</i>Escribe tus datos de entrega (sin pagar en la web)</div><div><i>3</i>Barranquilla y Soledad: pagas al recibir. Otras ciudades: transferencia antes del envío</div></div></div></details>
           <details class="acc"><summary>Pagos<i>${ICON.plus}</i></summary><div class="ab"><b>Barranquilla y Soledad:</b> pagas en efectivo al domiciliario cuando recibes. <b>Otras ciudades:</b> pago anticipado por transferencia; te enviamos los datos solo desde nuestro WhatsApp oficial ${WA_FMT}. Si alguien te pide dinero desde otro número a nombre de Korven, no somos nosotros.</div></details>
           ${p.shoe?`<details class="acc" id="pGuideAcc"><summary>Tabla de tallas<i>${ICON.plus}</i></summary><div class="ab">${p.nums.some(n=>n<=39)?`<b>Mujer · 36 a 39</b>${sizeTable(TALLAS.m)}<br>`:''}${p.nums.some(n=>n>=40)?`<b>Hombre · 40 a 44</b>${sizeTable(TALLAS.h)}`:''}<div class="tip">${TIP}<span>Mide tu pie de talón a punta. Si quedas entre dos tallas, elige la mayor.</span></div></div></details>`:''}
         </div>
@@ -1320,8 +1341,8 @@ function showProduct(id){const p=byId[id];if(!p){if(!CAT_OK){pendingPV=id;return
   const acts=$('#pActs');if(acts&&'IntersectionObserver' in window){pvIO=new IntersectionObserver(([en])=>pv.classList.toggle('bar',!en.isIntersecting),{root:pv});pvIO.observe(acts)}else pv.classList.add('bar');
   const lists={size:p.sizeItems,opt:p.opt?p.opt.items:[],vr:p.a?p.a.items:[]};
   const missing=()=>(p.sizeItems.length&&!sel.size)||(p.opt&&!sel.opt)||(p.a&&!sel.vr);
-  // el botón dice «Elige tu talla» hasta que la eligen; luego «Pedir ahora»
-  const updCTA=()=>{const m=missing(),lab=m?needTxt(p):`Pedir ahora ${ICON.arrow}`;['#pBuy','#pBuy2'].forEach(s=>{const b=$(s);if(b)b.innerHTML=lab});
+  // el botón siempre dice «Comprar ahora»; la línea de abajo guía (elige talla → talla elegida)
+  const updCTA=()=>{const m=missing(),lab=m?ctaHTML(p,null):ctaHTML(p,sel.size?sel.size.nombre:sel.opt?sel.opt.nombre:sel.vr?sel.vr.nombre:'');['#pBuy','#pBuy2'].forEach(s=>{const b=$(s);if(b)b.innerHTML=lab});
     const nn=$('#pSzN');if(nn)nn.textContent=sel.size?sel.size.nombre:sel.opt?sel.opt.nombre:needTxt(p)};
   $$('#pSz .sbtn').forEach(b=>b.onclick=()=>{const g=b.dataset.g;sel[g]=lists[g].find(z=>z.id===b.dataset.id)||null;
     $$(`#pSz .sbtn[data-g="${g}"]`).forEach(x=>x.classList.toggle('on',x===b));$('#pSz').classList.remove('bad');
@@ -1359,6 +1380,8 @@ const EXKEY='pu_extras_v1';let EXSEL=store.get(EXKEY,{})||{};
 const exLines=()=>BAG.length?Object.keys(EXSEL).filter(k=>EXSEL[k]&&exById[k]).map(k=>({ex:exById[k],q:EXSEL[k]})):[];
 const exTotal=()=>exLines().reduce((a,l)=>a+l.ex.precio*l.q,0);
 // Promo por cantidad (p. ej. 2 por $180.000): ahorro = lo que cuestan n pares sueltos menos el precio del combo
+function comboFalta(){const por={};BAG.forEach(i=>{const p=byId[i.id];if(p&&p.combo&&!p.agotado)por[p.id]=(por[p.id]||{p,c:0}),por[p.id].c+=i.q});
+  for(const {p,c} of Object.values(por)){const r=c%p.combo.n;if(r){const f=p.combo.n-r;return `<div class="cfalta"><div><b>Te ${f===1?'falta 1 par':'faltan '+f+' pares'}</b> de ${esc(p.name)} para la promo <b>${p.combo.n} por ${fmt(p.combo.total)}</b>.</div><div class="bar"><i style="width:${Math.round(r/p.combo.n*100)}%"></i></div><button type="button" data-cmas="${esc(p.id)}">Agregar otro par</button></div>`}}return ''}
 function comboAhorro(){const por={};BAG.forEach(i=>{const p=byId[i.id];if(p&&p.combo){(por[p.id]=por[p.id]||{p,u:[]}).u.push(...Array(i.q).fill(linePrice(i)))}});
   let a=0;Object.values(por).forEach(({p,u})=>{const g=Math.floor(u.length/p.combo.n);a+=Math.max(0,u.slice(0,g*p.combo.n).reduce((x,y)=>x+y,0)-g*p.combo.total)});return a}
 const bagTotal=()=>BAG.reduce((a,i)=>a+linePrice(i)*i.q,0)+exTotal()-comboAhorro();
@@ -1396,7 +1419,7 @@ function renderBag(){renderBagCount();
   steps(0);$('#dTitle').innerHTML=`Tu bolsa<sup>(${bagCount()})</sup>`;
   L.innerHTML=BAG.map((it,k)=>{const p=byId[it.id];return `<div class="di" style="animation-delay:${k*50}ms"><img src="${esc(p.thumb)}" alt=""><div><b>${esc(full(p))}</b>${p.color?`<small>${esc(p.color)}</small>`:''}${lineLabel(it)?`<small>${esc(lineLabel(it))}</small>`:''}<div class="q"><button data-k="${k}" data-d="-1" aria-label="Menos">−</button><span>${it.q}</span><button data-k="${k}" data-d="1" aria-label="Más">+</button></div></div><div class="r"><b>${fmt(linePrice(it)*it.q)}</b><button class="rm" data-rm="${k}">Quitar</button></div></div>`}).join('')+extrasHTML();
   $$('[data-ex]',L).forEach(c=>c.onchange=()=>{const id=c.dataset.ex;if(c.checked)EXSEL[id]=1;else delete EXSEL[id];store.set(EXKEY,EXSEL);c.closest('.exi').classList.toggle('on',c.checked);foot()});
-  const foot=()=>{const sub=bagTotal(),ah=comboAhorro();Fo.innerHTML=(ah?`<div class="tot sub combo"><span>Promo 2 por ${fmt(byId[BAG.find(i=>byId[i.id].combo).id].combo.total)}</span><b>−${fmt(ah)}</b></div>`:'')+`<div class="tot"><span>Subtotal</span><b>${fmt(sub)}</b></div><button class="btn btn-g shine" id="dNext">Continuar con mi pedido ${ICON.arrow}</button><div class="nb">${ICON.shield}Contraentrega en Barranquilla y Soledad. El envío lo eliges en el siguiente paso.</div>`;$('#dNext').onclick=()=>{dView='form';renderBag();$('#dL').scrollTop=0}};
+  const foot=()=>{const sub=bagTotal(),ah=comboAhorro();Fo.innerHTML=comboFalta()+(ah?`<div class="tot sub combo"><span>Promo 2 por ${fmt(byId[BAG.find(i=>byId[i.id].combo).id].combo.total)}</span><b>−${fmt(ah)}</b></div>`:'')+`<div class="tot"><span>Subtotal</span><b>${fmt(sub)}</b></div><button class="btn btn-g" id="dNext">Continuar con mi pedido ${ICON.arrow}</button><div class="nb">${ICON.shield}Contraentrega en Barranquilla y Soledad. El envío lo eliges en el siguiente paso.</div>`;$('#dNext').onclick=()=>{dView='form';renderBag();$('#dL').scrollTop=0};const cm=$('[data-cmas]',Fo);if(cm)cm.onclick=()=>{const id=cm.dataset.cmas,ya=UI.pv===id;closeLayer('bag');if(!ya)setTimeout(()=>openLayer({pv:id}),320)}};
   foot();renderBagCount();
   $$('[data-d]',L).forEach(b=>b.onclick=()=>{const it=BAG[+b.dataset.k];it.q=Math.max(1,Math.min(9,it.q+ +b.dataset.d));saveBag()});
   $$('[data-rm]',L).forEach(b=>b.onclick=()=>{BAG.splice(+b.dataset.rm,1);saveBag()})}
@@ -1430,7 +1453,7 @@ function renderForm(L,Fo){steps(1);$('#dTitle').textContent='Datos de entrega';c
     <input class="hp" id="ckH" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="cksum">${BAG.map(i=>{const p=byId[i.id];return `<div><span>${i.q} × ${esc(full(p))}${lineLabel(i)?' · '+esc(lineLabel(i)):''}</span><b>${fmt(linePrice(i)*i.q)}</b></div>`}).join('')}${exLines().map(l=>`<div><span>${l.q} × ${esc(l.ex.nombre)}</span><b>${fmt(l.ex.precio*l.q)}</b></div>`).join('')}<div style="color:var(--mute)"><button type="button" id="ckEdit" style="color:var(--mute);text-decoration:underline;text-underline-offset:3px;font-size:13px">Editar mi bolsa</button></div></div>
     <div class="ckerr" id="ckErr"></div></form>`;
-  const foot=()=>{Fo.innerHTML=`${totalsHTML()}<button class="btn btn-g shine" id="ckGo">Confirmar pedido ${ICON.arrow}</button><div class="nb">${ICON.shield}${payMode()==='cod'?'No pagas nada ahora · pagas al recibir':payMode()==='pre'?'No pagas en la web: te enviamos los datos por WhatsApp':'Elige dónde recibes tu pedido'}</div>`;$('#ckGo').onclick=submitOrder};
+  const foot=()=>{Fo.innerHTML=`${totalsHTML()}<button class="btn btn-g" id="ckGo">Confirmar pedido ${ICON.arrow}</button><div class="nb">${ICON.shield}${payMode()==='cod'?'No pagas nada ahora · pagas al recibir':payMode()==='pre'?'No pagas en la web: te enviamos los datos por WhatsApp':'Elige dónde recibes tu pedido'}</div>`;$('#ckGo').onclick=submitOrder};
   foot();bindShip(L,()=>envioCalc(),()=>{foot();$('#ckLocW').hidden=!loc();$('#ckCod').innerHTML=codBanner();renderBagCount()});
   $('#ckEdit').onclick=()=>{dView='bag';renderBag()};
   $('#ckf').onsubmit=e=>{e.preventDefault();submitOrder()};
