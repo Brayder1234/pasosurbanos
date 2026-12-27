@@ -325,7 +325,7 @@ body.vivo .pc,body.vivo .pc .media img{transition:none!important}
 .hh .dot{width:12px;height:12px;border-radius:50%;background:var(--sale);flex:none;box-shadow:0 0 0 0 rgba(229,20,31,.35);animation:live 1.9s ease-out infinite}
 @keyframes live{0%{box-shadow:0 0 0 0 rgba(229,20,31,.4)}100%{box-shadow:0 0 0 11px rgba(229,20,31,0)}}
 .hh .swp{font:500 14px var(--fb);color:var(--mute);display:none}
-.hrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,16px);max-width:1680px;margin:0 auto;padding:0 var(--pad)}
+.hrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.2vw,16px);max-width:1680px;margin:0 auto;padding:0 var(--pad)}
 .hv,.hc{position:relative;aspect-ratio:4/5;border-radius:var(--rc);overflow:hidden;isolation:isolate}
 .hv{background:#000;color:#fff;margin:0}
 .hv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
@@ -351,6 +351,7 @@ body.vivo .pc,body.vivo .pc .media img{transition:none!important}
 .hc.ch .hi{background:#fff;color:var(--ink)}
 .hc.lt{background:var(--bg2);color:var(--ink)}
 @media(hover:hover){.hc.lt:hover{background:var(--card2)}}
+@media(min-width:901px){.hrow .hc{aspect-ratio:auto;min-height:280px}}
 @media(max-width:900px){.hrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}.hrow::-webkit-scrollbar{display:none}.hv,.hc{flex:0 0 64%;scroll-snap-align:start}.hh .swp{display:block}}
 
 /* ---------- guía de tallas (tablas) ---------- */
@@ -829,19 +830,6 @@ body.hasbar .bagbar{transform:none;visibility:visible;box-shadow:0 14px 40px rgb
   </div>
 </header>
 
-<section class="hist" id="historia" aria-label="Nuestra historia">
-  <div class="wrap"><div class="hh"><h2 class="sht"><i class="dot"></i>Nuestra historia</h2><span class="swp">Desliza ›</span></div></div>
-  <div class="hrow">
-    <figure class="hv" id="hVid">
-      <video id="hVideo" playsinline preload="none" poster="img/historia-poster.webp?v=007ecf53" src="img/historia-korven.mp4?v=6974cf2a"></video>
-      <button class="play" type="button" aria-label="Ver el video de Korven"><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg></i></button>
-      <figcaption><b>Así trabajamos en Korven</b><small>0:25</small></figcaption>
-    </figure>
-    <a class="hc ch chL" target="_blank" rel="noopener"><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10v4a1 1 0 0 0 1 1h2l5 4V5L6 9H4a1 1 0 0 0-1 1Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span><div><small>Canal de WhatsApp</small><b>Canal KORVEN</b><span>Precios, tallas disponibles y modelos nuevos en nuestro canal de difusión.</span><em>Unirme al canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></em></div></a>
-    <a class="hc lt ttL" target="_blank" rel="noopener"><span class="hi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2a7.6 7.6 0 0 1-4-1.2v6.4a5.9 5.9 0 1 1-5.9-5.9c.3 0 .6 0 .9.1v3.3a2.7 2.7 0 1 0 1.8 2.5V3h3.2Z"/></svg></span><div><small>TikTok</small><b class="ttU"></b><span>Videos reales de cada par.</span><em>Ver videos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></em></div></a>
-    <a class="hc lt igL" target="_blank" rel="noopener"><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span><div><small>Instagram</small><b class="igU"></b><span>Pares nuevos y clientes.</span><em>Seguirnos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></em></div></a>
-  </div>
-</section>
 <section class="cats" id="cats" aria-label="Compra por categoría" hidden>
   <div class="wrap"><h2 class="sht">Compra por categoría</h2></div>
   <div class="cat-row" id="catRow"></div>
@@ -896,6 +884,14 @@ body.hasbar .bagbar{transform:none;visibility:visible;box-shadow:0 14px 40px rgb
 </section>
 
 
+<section class="hist" id="historia" aria-label="Nuestras redes">
+  <div class="wrap"><div class="hh"><h2 class="sht">Nuestras redes</h2><span class="swp">Desliza ›</span></div></div>
+  <div class="hrow">
+        <a class="hc ch chL" target="_blank" rel="noopener"><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10v4a1 1 0 0 0 1 1h2l5 4V5L6 9H4a1 1 0 0 0-1 1Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span><div><small>Canal de WhatsApp</small><b>Canal KORVEN</b><span>Precios, tallas disponibles y modelos nuevos en nuestro canal de difusión.</span><em>Unirme al canal <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></em></div></a>
+    <a class="hc lt ttL" target="_blank" rel="noopener"><span class="hi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2a7.6 7.6 0 0 1-4-1.2v6.4a5.9 5.9 0 1 1-5.9-5.9c.3 0 .6 0 .9.1v3.3a2.7 2.7 0 1 0 1.8 2.5V3h3.2Z"/></svg></span><div><small>TikTok</small><b class="ttU"></b><span>Videos reales de cada par.</span><em>Ver videos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></em></div></a>
+    <a class="hc lt igL" target="_blank" rel="noopener"><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></span><div><small>Instagram</small><b class="igU"></b><span>Pares nuevos y clientes.</span><em>Seguirnos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M8 7h9v9"/></svg></em></div></a>
+  </div>
+</section>
 <section class="sec" id="faq">
   <div class="wrap">
     <div class="sh">
