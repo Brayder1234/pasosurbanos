@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Korven · Tenis con contraentrega en Barranquilla y Soledad</title>
+<title>KORVEN | Sneakers · Tienda oficial</title>
 <meta name="description" content="Pide tus tenis en Korven. En Barranquilla y Soledad pagas cuando los recibes. Envíos a toda Colombia.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Korven">
-<meta property="og:title" content="Korven · Contraentrega en Barranquilla y Soledad">
+<meta property="og:title" content="KORVEN | Sneakers · Tienda oficial">
 <meta property="og:description" content="Tenis con pago contraentrega en Barranquilla y Soledad. Envíos a toda Colombia.">
 <meta property="og:image" content="https://korvenoficial.store/img/hero-og-navidad.jpg">
 <meta property="og:image:width" content="1200">
@@ -1379,14 +1379,14 @@ function showProduct(id){const p=byId[id];if(!p){if(!CAT_OK){pendingPV=id;return
   if($('[data-shipbox]',pv))bindShip(pv,()=>envioCalc(1,priceOf(p,sel.vr)),pay);
   const rel=related(p);const R=$('#pRel');if(rel.length){R.innerHTML=`<h3>Te recomendamos</h3><div class="rr">${rel.map(cardHTML).join('')}</div>`;R.onclick=e=>{const a=e.target.closest('.pc a');if(!a)return;e.preventDefault();openLayer({pv:a.closest('.pc').dataset.id})}}
   renderBagCount();updCTA();
-  document.title=`${full(p)} · Korven`}
+  document.title=`${full(p)} | KORVEN`}
 function payUI(price){const m=payMode(),c=$('#pCodL');
   const t={cod:`${ICON.cash}<span><b>Pagas al recibir:</b> ${fmt(price)} + domicilio. No pagas nada ahora.</span>`,
     pre:`${ICON.chat}<span><b>Envío a otra ciudad:</b> pago anticipado por transferencia. Te enviamos los datos solo desde nuestro WhatsApp oficial ${WA_FMT}.</span>`,
     '':`${ICON.cash}<span><b>Pagas al recibir</b> en Barranquilla y Soledad. Envíos a toda Colombia.</span>`}[m];
   if(c)c.innerHTML=t;
   const b=$('#pPay3');if(b)b.textContent=payShort()||(curP&&curP.before?'Antes '+fmt(curP.before):'');renderBagCount()}
-function hideProduct(){UI.pv=null;curP=null;$('#pv').classList.remove('on');document.title='Korven · Tenis con contraentrega en Barranquilla y Soledad'}
+function hideProduct(){UI.pv=null;curP=null;$('#pv').classList.remove('on');document.title='KORVEN | Sneakers · Tienda oficial'}
 async function shareProduct(p){const u=new URL(CONFIG.sitio+'/');u.searchParams.set('p',p.id);if(VEND_LINK)u.searchParams.set('v',VEND_LINK);
   const data={title:full(p),text:`${full(p)} ${p.proximo?'':fmt(p.price)} · Contraentrega en Barranquilla y Soledad`,url:u.toString()};
   try{if(navigator.share){await navigator.share(data);return}}catch(e){if(e&&e.name==='AbortError')return}
