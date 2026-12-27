@@ -128,8 +128,11 @@ nav .links a.of,.mb a.of{color:var(--sale)}
 /* ---------- héroe ---------- */
 .hero{position:relative;background:#0b0b0b;color:#fff;overflow:hidden}
 .hero-media{position:relative}
-.hero-media img{width:100%;height:clamp(470px,37vw,660px);object-fit:cover;object-position:30% 50%}
-.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.22) 36%,rgba(0,0,0,0) 58%);pointer-events:none}
+.hero-media img{width:100%;height:clamp(500px,40vw,700px);object-fit:cover;object-position:70% 6%}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,8,6,.78) 0%,rgba(12,8,6,.55) 30%,rgba(12,8,6,.12) 52%,rgba(12,8,6,0) 62%);pointer-events:none}
+.hlogo{display:flex;align-items:center;gap:11px;margin-bottom:26px}
+.hlogo img{height:34px;width:auto}.hlogo .lb{display:none}
+.hlogo span{font:800 19px/1 var(--fw);letter-spacing:.14em}
 .hero-copy{position:absolute;inset:0;display:flex;align-items:center}
 .hero-copy .wrap{width:100%}
 .hero .kick{display:inline-block;font:600 12.5px/1.2 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.8)}
@@ -150,7 +153,8 @@ nav .links a.of,.mb a.of{color:var(--sale)}
 .hpr b{font:700 24px var(--fb);letter-spacing:-.01em}
 @media(max-width:1099px){
   .hero{background:#fff;color:var(--ink)}
-  .hero-media img{height:auto;aspect-ratio:16/9;max-height:52vh;object-position:74% 50%}
+  .hero-media img{height:auto;aspect-ratio:16/9;max-height:56vh;object-position:78% 8%}
+  .hlogo{position:absolute;top:18px;left:var(--pad);margin:0;filter:drop-shadow(0 1px 8px rgba(0,0,0,.35))}.hlogo img{height:28px}.hlogo span{font-size:16px;color:#fff}
   .hero-media::after{display:none}
   .hero-copy{position:static;padding:30px 0 28px}
   .hero .kick{color:var(--mute)}
@@ -158,6 +162,7 @@ nav .links a.of,.mb a.of{color:var(--sale)}
   .hero .btn-w{background:var(--ink);color:#fff}
 }
 @media(max-width:1099px) and (hover:hover){.hero .btn-w:hover{background:#3d3d3f}}
+@media(max-width:760px){.hero-media img{aspect-ratio:1/1;max-height:64vh;object-position:50% 30%}}
 
 /* ---------- títulos de bloque ---------- */
 .sht{font-family:var(--fd);font-stretch:62%;font-weight:800;font-size:clamp(30px,3vw,44px);line-height:1;text-transform:uppercase;letter-spacing:-.005em}
@@ -807,15 +812,16 @@ body.hasbar .bagbar{transform:none;visibility:visible;box-shadow:0 14px 40px rgb
 
 <header class="hero" id="top">
   <div class="hero-media">
-    <picture><source media="(max-width:760px)" srcset="img/hero-korven-m.webp"><img src="img/hero-korven.webp" alt="Tenis blancos y caja KORVEN" width="2172" height="724" fetchpriority="high" decoding="async"></picture>
+    <picture><source media="(max-width:760px)" srcset="img/hero-korven-m.webp"><img src="img/hero-korven.webp" alt="Mujer con tenis blancos sentada en regalos junto al árbol de Navidad" width="1920" height="1080" fetchpriority="high" decoding="async"></picture>
   </div>
   <div class="hero-copy">
     <div class="wrap">
-      <span class="kick fu" style="--d:.05s">Contraentrega en Barranquilla y Soledad</span>
-      <h1><span class="ln"><span>Pide hoy,</span></span> <span class="ln"><span>paga al recibir.</span></span></h1>
-      <p class="lead fu" style="--d:.25s">Elige tus tenis, déjanos tus datos y listo. En Barranquilla y Soledad pagas cuando los tienes en tus manos. Enviamos a toda Colombia.</p>
+      <div class="hlogo fu" style="--d:0s"><img class="lw" src="img/logo-korven.png" alt=""><img class="lb" src="img/logo-korven-negro.png" alt=""><span>KORVEN</span></div>
+      <span class="kick fu" style="--d:.05s">Temporada de Navidad · Hasta el 31 de diciembre</span>
+      <h1 id="heroH"><span class="ln"><span>Toda la tienda</span></span> <span class="ln"><span>con descuento.</span></span></h1>
+      <p class="lead fu" style="--d:.25s"><span id="heroL">Todos los modelos tienen precio rebajado.</span> En Barranquilla y Soledad pagas al recibir; enviamos a toda Colombia.</p>
       <div class="ctas fu" style="--d:.35s">
-        <a href="#catalogo" class="btn btn-g">Comprar ahora <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#catalogo" data-go="o" class="btn btn-g">Ver ofertas <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <span class="hpr" id="heroPr" hidden><small>Tenis desde</small><b id="heroPrN"></b></span>
       </div>
     </div>
@@ -1542,7 +1548,10 @@ function renderLinks(){const hi='Hola Korven \u{1F44B} Vi la tienda y quiero má
   $$('.waNum').forEach(e=>e.textContent=WA_FMT);$('#yr').textContent=new Date().getFullYear()}
 
 /* ---------- héroe, categorías y marcas (salen del catálogo de la plataforma) ---------- */
-function renderHero(){const ps=PRODUCTS.filter(p=>p.shoe&&!p.agotado&&!p.proximo&&p.price>0).map(p=>p.price),el=$('#heroPr');
+function renderHero(){const ofs=PRODUCTS.filter(p=>!p.proximo&&p.before),todos=PRODUCTS.length>0&&ofs.length===PRODUCTS.filter(p=>!p.proximo).length,mx=ofs.length?Math.max(...ofs.map(pct)):0;
+  $('#heroH').innerHTML=todos?'<span class="ln"><span>Toda la tienda</span></span> <span class="ln"><span>con descuento.</span></span>':'<span class="ln"><span>Descuentos</span></span> <span class="ln"><span>de Navidad.</span></span>';
+  $('#heroL').textContent=(todos?'Todos los modelos tienen precio rebajado':ofs.length+' modelos con precio rebajado')+(mx?`, hasta ${mx}% menos.`:'.');
+const ps=PRODUCTS.filter(p=>p.shoe&&!p.agotado&&!p.proximo&&p.price>0).map(p=>p.price),el=$('#heroPr');
   if(!ps.length){el.hidden=true;return}$('#heroPrN').textContent=fmt(Math.min(...ps));el.hidden=false}
 function renderCats(){const av=PRODUCTS.filter(p=>!p.proximo&&!p.agotado),sec=$('#cats');
   if(av.length<2){sec.hidden=true;return}
