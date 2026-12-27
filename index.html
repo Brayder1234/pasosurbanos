@@ -1328,7 +1328,7 @@ let pvIO=null;
 function showProduct(id){const p=byId[id];if(!p){if(!CAT_OK){pendingPV=id;return}closeLayer('pv');return}curP=p;UI.pv=id;sel={size:null,opt:null,vr:null,q:1};
   const pv=$('#pv');pv.innerHTML=productHTML(p);pv.scrollTop=0;pv.classList.remove('sc','bar');
   void pv.offsetWidth;pv.classList.add('on');
-  $('#pvBack').onclick=()=>closeLayer('pv');$('#pvLogo').onclick=e=>{e.preventDefault();closeLayer('pv');setTimeout(()=>scrollTo({top:0,behavior:'auto'}),60)};$('#pvBag').onclick=()=>openBag();
+  $('#pvBack').onclick=()=>closeLayer('pv');$('#pvLogo').onclick=e=>{e.preventDefault();irAlInicio()};$('#pvBag').onclick=()=>openBag();
   $('#pvShare').onclick=()=>shareProduct(p);
   const sl=$('#pgSl'),n=p.photos.length;
   // fotos en orden: miniatura → foto 1 grande → las demás de a una (en el celular, solo la siguiente a la que se está viendo).
@@ -1514,6 +1514,10 @@ function renderDone(L,Fo){const o=lastOrder;if(!o){dView='bag';return renderBag(
   const preO=o.envio&&o.envio.tipo!=='domicilio';
   Fo.innerHTML=`<a class="btn btn-g" href="${waLink(orderText(o))}" target="_blank" rel="noopener">${ICON.wa.replace('<svg','<svg style="width:19px;height:19px"')} ${preO?'Pedir los datos de pago':'Enviar mi pedido por WhatsApp'}</a><button class="btn btn-o" id="dSeguir" type="button">Seguir viendo la colección</button><small>${preO?'Tu pedido ya quedó registrado. Escríbenos para recibir los datos de pago más rápido.':'Escribirnos es opcional: adelanta la confirmación, pero tu pedido ya quedó registrado.'}</small>`;
   $('#dSeguir').onclick=goHome}
+// logo de la ficha: vuelve a la página de inicio de una vez (aunque haya visto varios productos seguidos o haya entrado directo desde un anuncio)
+function irAlInicio(){const limpiar=()=>{history.replaceState({},'',urlFor({}));sync({});document.body.classList.remove('navhide');scrollTo({top:0,behavior:'auto'})};
+  const n=((history.state||{}).__pushed||[]).length;if(!n)return limpiar();
+  addEventListener('popstate',()=>setTimeout(limpiar,0),{once:true});history.go(-n)}
 function goHome(){const s=history.state||{};const n=(s.__pushed||[]).length;if(n)history.go(-n);else sync({})}
 function confetti(){if(RM)return;const c=document.createElement('div');c.className='cf';const cols=['#111111','#111111','#e5141f','#9e9ea0','#111111'];
   c.innerHTML=Array.from({length:42},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%cols.length]};--x:${(Math.random()-.5)*160}px;--r:${Math.random()*720-360}deg;animation-delay:${Math.random()*.35}s;animation-duration:${1.8+Math.random()*1.4}s"></i>`).join('');
@@ -1616,7 +1620,7 @@ $$('.rv').forEach(el=>revIO.observe(el));
 let lastY=0;const NAV=$('#nav');
 function onScroll(){const y=scrollY,lock=document.body.classList.contains('lock');
   if(!lock){const cat=$('#catalogo').getBoundingClientRect();const inCat=MOB()&&cat.top<80&&cat.bottom>innerHeight*.5;
-    if(inCat&&y>lastY+4&&!$('#srchM').classList.contains('on'))document.body.classList.remove('navhide');else if(y<lastY-4||!inCat)document.body.classList.remove('navhide');if(Math.abs(y-lastY)>4||!inCat)lastY=y}
+    if(inCat&&y>lastY+4&&!$('#srchM').classList.contains('on'))document.body.classList.add('navhide');else if(y<lastY-4||!inCat)document.body.classList.remove('navhide');if(Math.abs(y-lastY)>4||!inCat)lastY=y}
   const n=bagCount(),bar=n>0&&!lock;document.body.classList.toggle('hasbar',bar);
   $('#waFloat').classList.toggle('on',!lock&&y>innerHeight*.7)}
 addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
