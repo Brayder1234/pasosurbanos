@@ -1193,7 +1193,7 @@ function cardHTML(p,i){const t=tagOf(p);const sz=sizeLabel(p);const ok=!p.proxim
   return `<article class="pc" data-id="${esc(p.id)}" style="--d:${(i%4)*60}ms"><a href="?p=${encodeURIComponent(p.id)}" aria-label="${esc(full(p))}">
     <div class="media"><div class="badges">${p.before?`<span class="rib">−${pct(p)}%</span>`:''}${t?`<span class="badge ${t[1]}">${esc(t[0])}</span>`:''}</div>
       <img src="${esc(p.thumb)}" alt="${esc(full(p)+(p.color?' '+p.color:''))}" loading="lazy" decoding="async"></div>
-    <div class="info"><h3>${esc(p.name)}</h3><span class="br">${esc(p.brand)}${p.shoe?' · '+esc(p.gender):''}</span>
+    <div class="info"><h3>${esc(p.name)}</h3>
       <div class="pr">${priceHTML(p)}</div>
       <div class="pb${ok?'':' na'}"><u>${p.proximo?'Muy pronto':p.agotado?'Agotado':p.sizeItems.length?'Elegir talla':'Ver detalles'}</u>${sz&&ok?`<span class="sz">Tallas ${sz}</span>`:''}</div></div></a></article>`}
 const gridIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');gridIO.unobserve(e.target)}}),{rootMargin:'0px 0px -4% 0px',threshold:.04});
@@ -1261,7 +1261,7 @@ function productHTML(p){const t=tagOf(p);const groups=p.sizeItems.length?sizeGro
         ${n>1?`<div class="pg-th">${p.photos.map((s,i)=>`<button data-i="${i}" class="${i?'':'on'}" aria-label="Foto ${i+1}"><img src="${esc(i?PX:p.thumb)}" alt=""></button>`).join('')}</div>`:''}</div>
       <div class="pi"><div class="pcard">
         <div>${t?`<div class="bdg"><span class="badge ${t[1]}">${esc(t[0])}</span></div>`:''}
-          <h1>${esc(p.name)}</h1><div class="pbr">${esc(p.brand)}${p.shoe?' · '+esc(p.gender):''}</div></div>
+          <h1>${esc(p.name)}</h1></div>
         <div><div class="pz"><b id="pPrice"${p.before?' class="sale"':''}>${p.proximo?'Muy pronto':fmt(p.price)}</b>${p.before?`<s>${fmt(p.before)}</s><em class="save">Ahorra ${pct(p)}%</em>`:''}</div>
           ${ok?'<div class="pcod" id="pCodL"></div>':''}</div>
         ${p.combo&&ok?`<div class="combo-tip">Llévate <b>${p.combo.n} por ${fmt(p.combo.total)}</b> · ahorras ${fmt(p.price*p.combo.n-p.combo.total)}. Agrega ${p.combo.n} pares a tu bolsa.</div>`:''}
