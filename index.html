@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KORVEN | Sneakers · Tienda oficial</title>
-<meta name="description" content="Pide tus tenis en Korven. En Barranquilla y Soledad pagas cuando los recibes. Envíos a toda Colombia.">
+<meta name="description" content="Pide tus tenis en Korven. Envío de $12.000 a toda Colombia. Paga con tarjeta, PSE, Nequi o a cuotas con Addi.">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Korven">
@@ -826,7 +826,7 @@ body.hasbar .bagbar{transform:none;visibility:visible;box-shadow:0 14px 40px rgb
       <div class="hlogo fu" style="--d:0s"><img class="lw" src="img/logo-korven.png?v=225681f2" alt=""><img class="lb" src="img/logo-korven-negro.png?v=0b4f2760" alt=""><span>KORVEN</span></div>
       <span class="kick fu" style="--d:.05s">Temporada de Navidad · Hasta el 31 de diciembre</span>
       <h1 id="heroH"><span class="ln"><span>Toda la tienda</span></span> <span class="ln"><span>con descuento.</span></span></h1>
-      <p class="lead fu" style="--d:.25s"><span id="heroL">Todos los modelos tienen precio rebajado.</span> Envíos a toda Colombia; paga con tarjeta, transferencia o a cuotas.</p>
+      <p class="lead fu" style="--d:.25s"><span id="heroL">Todos los modelos tienen precio rebajado.</span> Envío de $12.000 a toda Colombia; paga con tarjeta, PSE o a cuotas.</p>
       <div class="ctas fu" style="--d:.35s">
         <a href="#catalogo" data-go="o" class="btn btn-g">Ver ofertas <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <span class="hpr" id="heroPr" hidden><small>Tenis desde</small><b id="heroPrN"></b></span>
@@ -910,7 +910,7 @@ body.hasbar .bagbar{transform:none;visibility:visible;box-shadow:0 14px 40px rgb
 <section class="vals" aria-label="Por qué comprar en Korven">
   <div class="wrap"><ul>
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg><div><b>Paga como quieras</b><small>Tarjeta, PSE, Nequi o a cuotas con Addi</small></div></li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><div><b>Envíos a toda Colombia</b><small>Por transportadora, según tu ciudad</small></div></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg><div><b>Envíos a toda Colombia</b><small>Envío fijo de $12.000 a cualquier ciudad</small></div></li>
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 5h16v11H8l-4 4V5Z"/><path d="M8 10h8M8 13h5"/></svg><div><b>Confirmación por WhatsApp</b><small>Te escribimos antes de despachar</small></div></li>
     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Despachamos desde Soledad</b><small>Atlántico, Colombia</small></div></li>
   </ul></div>
@@ -1049,7 +1049,7 @@ const fechaOf=ms=>{const d=new Date(ms-5*3600e3);return d.getUTCDate()+' de '+ME
 const cdTxt=ms=>{let t=Math.max(0,Math.floor((ms-Date.now())/1000));const d=Math.floor(t/86400);t%=86400;const h=Math.floor(t/3600),m=Math.floor(t%3600/60),sg=t%60,z=n=>String(n).padStart(2,'0');return (d?d+'d ':'')+z(h)+':'+z(m)+':'+z(sg)};
 let annT=null;
 function renderAnn(){const fin=PRODUCTS.filter(p=>p.before).map(p=>p.until).sort()[0];
-  const msgs=[...(fin?[[ICON.tag,'Ofertas hasta el '+fechaOf(fin)]]:[]),[ICON.cash,'Paga con tarjeta, PSE o a cuotas con Addi'],[ICON.truck,'Envíos a toda Colombia'],[ICON.chat,'Te confirmamos tu pedido por WhatsApp']];
+  const msgs=[...(fin?[[ICON.tag,'Ofertas hasta el '+fechaOf(fin)]]:[]),[ICON.cash,'Paga con tarjeta, PSE o a cuotas con Addi'],[ICON.truck,'Envíos a toda Colombia'],[ICON.chat,'Pago 100 % seguro en nuestra web']];
   const a=$('#ann');a.innerHTML=msgs.map(([i,t],k)=>`<div class="it${k?'':' on'}">${i}<span>${t}</span></div>`).join('');
   const its=$$('.it',a);let k=0;clearInterval(annT);if(!RM)annT=setInterval(()=>{if(document.hidden)return;its[k].classList.remove('on');its[k].classList.add('out');const o=its[k];setTimeout(()=>o.classList.remove('out'),700);k=(k+1)%its.length;its[k].classList.add('on')},3600)}
 let expirada=false;
@@ -1323,13 +1323,13 @@ function productHTML(p){const t=tagOf(p);const groups=p.sizeItems.length?sizeGro
         ${opts&&ok?`<div id="pSzW">${pocas(p)}<div class="lab"><span>${p.sizeItems.length?'Talla':'Opción'}: <b id="pSzN">${needTxt(p)}</b></span>${p.sizeItems.length&&p.shoe?`<button type="button" id="pGuide">${ICON.ruler}Guía de tallas</button>`:''}</div><div class="sgrp" id="pSz">${opts}<span class="hint">Selecciona ${need} para continuar</span></div></div>`:''}
         ${ok?`<div class="pacts" id="pActs"><div class="qty" id="pQty"><button type="button" data-q="-1" aria-label="Menos">−</button><span>1</span><button type="button" data-q="1" aria-label="Más">+</button></div><button class="btn btn-g" id="pBuy">${first}</button><button class="btn btn-o" id="pAdd">${ICON.bagPlus}Agregar a la bolsa</button></div>
           <div class="pagos"><small>Paga con tarjeta o a cuotas con Addi y Sistecrédito</small><div>${PAGOS.map(([t,u])=>`<img src="${u}" alt="${t}" width="38" height="24">`).join('')}</div></div>
-          <ul class="trust"><li>${ICON.cash}<span><b>Paga como quieras</b>Tarjeta, PSE, Nequi o a cuotas con Addi y Sistecrédito</span></li><li>${ICON.truck}<span><b>Envíos a toda Colombia</b>Domicilio en Barranquilla y Soledad; transportadora al resto del país</span></li><li>${ICON.chat}<span><b>Confirmamos por WhatsApp</b>Desde nuestro número oficial</span></li></ul>`
+          <ul class="trust"><li>${ICON.cash}<span><b>Paga como quieras</b>Tarjeta, PSE, Nequi o a cuotas con Addi y Sistecrédito</span></li><li>${ICON.truck}<span><b>Envío de $12.000</b>A cualquier ciudad de Colombia</span></li><li>${ICON.chat}<span><b>Pago 100 % seguro</b>En nuestra página de pago</span></li></ul>`
           :`<div class="cod">${ICON.chat}<span>${p.proximo?'<b>Este modelo llega pronto.</b> Escríbenos y te avisamos apenas esté disponible.':'<b>Agotado por ahora.</b> Escríbenos y te avisamos cuando vuelva.'}</span></div>`}
         ${facts.length?`<ul class="facts">${facts.map(f=>`<li>${ICON.check}<span>${esc(f)}</span></li>`).join('')}</ul>`:''}
         <a class="ask" target="_blank" rel="noopener" href="${waLink(`Hola Korven \u{1F44B} Tengo una pregunta sobre ${full(p)}${p.color?' ('+p.color+')':''}: ${CONFIG.sitio}/?p=${encodeURIComponent(p.id)}`)}">${ICON.wa}<span>¿Dudas con este modelo? <u>Pregúntanos por WhatsApp</u></span></a>
         <div class="accs">
           <details class="acc"><summary>Detalles del producto<i>${ICON.plus}</i></summary><div class="ab"><dl class="dtl"><dt>Marca</dt><dd>${esc(p.brand)}</dd><dt>Modelo</dt><dd>${esc(p.name)}</dd>${p.color?`<dt>Color</dt><dd>${esc(cap(p.color))}</dd>`:''}${p.shoe?`<dt>Para</dt><dd>${p.gender==='Unisex'?'Mujer y hombre':esc(p.gender)}</dd>`:''}${p.sizes.length?`<dt>Tallas</dt><dd>${esc(p.sizes.join(', '))}</dd>`:''}</dl>${p.desc?`<p style="margin-top:12px">${esc(p.desc)}</p>`:''}</div></details>
-          ${ok?`<details class="acc" id="pShipAcc"><summary>Envíos y entrega<i>${ICON.plus}</i></summary><div class="ab"><b>Barranquilla y Soledad:</b> domicilio de ${fmt(ENVIO.domicilio.baq.precio)} y ${fmt(ENVIO.domicilio.sol.precio)}, y te lo llevamos a domicilio. <b>Otras ciudades:</b> enviamos por transportadora. Calcula tu envío:<div class="pship">${shipHTML(e1)}</div></div></details>`:''}
+          ${ok?`<details class="acc" id="pShipAcc"><summary>Envíos y entrega<i>${ICON.plus}</i></summary><div class="ab"><b>Envío fijo de $12.000</b> a cualquier ciudad de Colombia. Despachamos desde Soledad, Atlántico, apenas se confirma tu pago.</div></details>`:''}
           <details class="acc"><summary>Cómo funciona el pedido<i>${ICON.plus}</i></summary><div class="ab"><div class="mini-steps"><div><i>1</i>Elige tu talla y toca «Comprar ahora»</div><div><i>2</i>En el pago seguro pones tu dirección y eliges el envío</div><div><i>3</i>Pagas y despachamos apenas se confirma</div></div></div></details>
           <details class="acc"><summary>Pagos<i>${ICON.plus}</i></summary><div class="ab">Pagas antes del envío con tarjeta, PSE, Nequi, Bancolombia o a cuotas con Addi y Sistecrédito, en nuestra página de pago seguro. Nunca te pediremos dinero por chat.</div></details>
           ${p.shoe?`<details class="acc" id="pGuideAcc"><summary>Tabla de tallas<i>${ICON.plus}</i></summary><div class="ab">${p.nums.some(n=>n<=39)?`<b>Mujer · 36 a 39</b>${sizeTable(TALLAS.m)}<br>`:''}${p.nums.some(n=>n>=40)?`<b>Hombre · 40 a 44</b>${sizeTable(TALLAS.h)}`:''}<div class="tip">${TIP}<span>Mide tu pie de talón a punta. Si quedas entre dos tallas, elige la mayor.</span></div></div></details>`:''}
@@ -1438,7 +1438,7 @@ function showBag(){UI.bag=true;$('#drawer').classList.add('on');renderBag()}
 function hideBag(){UI.bag=false;$('#drawer').classList.remove('on');if(dView==='done'){dView='bag';renderBag()}else if(dView==='form')dView='bag'}
 $('#bagBtn').onclick=()=>openBag();$('#dX').onclick=()=>closeLayer('bag');$('#bbGo').onclick=()=>irAPagar();
 function renderBagCount(){const n=bagCount();$$('.bagN').forEach(e=>{e.textContent=n;e.classList.toggle('on',n>0)});const bt=$('#bagT');if(bt)bt.textContent=n?fmt(bagTotal()):'';
-  $('#bbT').textContent=n?`${n} ${n===1?'par':'pares'} · ${fmt(bagTotal())}`:'Tu bolsa';$('#bbS').textContent=payShort()||'Envío según tu ciudad';onScroll()}
+  $('#bbT').textContent=n?`${n} ${n===1?'par':'pares'} · ${fmt(bagTotal())}`:'Tu bolsa';$('#bbS').textContent='Envío $12.000 a toda Colombia';onScroll()}
 function steps(k){const s=[['1','Bolsa'],['2','Pago seguro']];
   $('#dStp').innerHTML=s.map(([n,l],i)=>`${i?'<em></em>':''}<span class="${i===k?'on':i<k?'ok':''}"><i>${i<k?'✓':n}</i>${l}</span>`).join('')}
 function renderBag(){renderBagCount();
@@ -1546,7 +1546,7 @@ function confetti(){if(RM)return;const c=document.createElement('div');c.classNa
 function renderFAQ(){const q=[
   ['¿Cómo puedo pagar?','Con tarjeta, PSE, Nequi, Bancolombia o a cuotas con Addi y Sistecrédito. El pago es anticipado: despachamos apenas lo confirmamos.'],
   ['¿Cómo y dónde pago?','Toca «Comprar ahora» en el producto o «Ir a pagar» en tu bolsa y te llevamos a nuestra página de pago seguro. Ahí pones tu dirección, eliges el envío y pagas.'],
-  ['¿Cuánto cuesta el envío?',`Domicilio en Barranquilla <b>${fmt(ENVIO.domicilio.baq.precio)}</b> y en Soledad <b>${fmt(ENVIO.domicilio.sol.precio)}</b>. A otras ciudades enviamos por transportadora y el valor depende del destino: lo ves en el pago antes de pagar.`],
+  ['¿Cuánto cuesta el envío?','<b>$12.000</b> fijo a cualquier ciudad de Colombia. Lo ves en el pago antes de pagar.'],
   ['¿Cómo sé que mi pedido quedó registrado?','Al pagar ves la confirmación en pantalla con tu número de pedido y te llega la confirmación de la compra.'],
   ['¿Cómo elijo mi talla?','Mide tu pie de talón a punta y compáralo con nuestra <a href="#" data-tallas>guía de tallas</a>. Si quedas entre dos tallas, elige la mayor. Si tienes dudas, escríbenos por WhatsApp antes de pedir.'],
   ['¿Cómo sé que un pago es realmente para Korven?',`Los pagos se hacen solo en nuestra página de pago seguro. Nunca te pediremos dinero por chat: si alguien lo hace a nombre de Korven, no somos nosotros. Escríbenos al <b>${WA_FMT}</b> y lo verificamos.`]];
