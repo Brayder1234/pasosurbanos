@@ -986,6 +986,11 @@ body.hasbar .bagbar{transform:none;visibility:visible;box-shadow:0 14px 40px rgb
 <div class="lb" id="lb"><img alt=""><button class="ib" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 
 <script>
+/* ---------- píxel de Meta (dataset KORVEN) ---------- */
+const PIXEL_ID='1797394721350650';
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init',PIXEL_ID);fbq('track','PageView');
+function px(ev,d){try{window.fbq&&fbq('track',ev,Object.assign({currency:'COP'},d||{}))}catch(e){}}
 /* =========================================================
    CONFIGURACIÓN DE LA TIENDA — edita aquí
    ========================================================= */
@@ -1070,7 +1075,7 @@ function shopUrl(lines){if(!SHOP||!lines.length||lines.some(([id,q])=>!id||!(q>0
 // la página ya no pide datos: la bolsa va directo al pago seguro de Shopify (ahí el cliente pone sus datos y elige el envío)
 function pagoUrl(){return exLines().length||comboAhorro()?'':shopUrl(BAG.map(i=>[SHOP&&SHOP.v[i.sizeId||i.optId]||0,i.q]))}
 function irAPagar(){if(!BAG.length)return openBag();const u=pagoUrl();
-  if(u){toast('Abriendo el pago seguro…',0,0,1);location.href=u;return}
+  if(u){toast('Abriendo el pago seguro…',0,0,1);px('InitiateCheckout',{content_ids:BAG.map(i=>String(i.id)),content_type:'product',value:bagTotal(),num_items:BAG.reduce((n,i)=>n+i.q,0)});location.href=u;return}
   const t=`Hola Korven \u{1F44B} Quiero hacer este pedido:\n\n`+BAG.map(i=>`• ${i.q} x ${full(byId[i.id])}${lineLabel(i)?' ('+lineLabel(i)+')':''} — ${fmt(linePrice(i)*i.q)}`).join('\n')+exLines().map(l=>`\n• ${l.q} x ${l.ex.nombre} — ${fmt(l.ex.precio*l.q)}`).join('')+(comboAhorro()?`\nPromo: −${fmt(comboAhorro())}`:'')+`\n\nTotal productos: ${fmt(bagTotal())}\nEnvíenme el link de pago, por favor.`;
   window.open(waLink(t),'_blank','noopener')}
 function normalize(p,i){
@@ -1346,7 +1351,7 @@ function openProduct(id,fromImg){if(!byId[id]){if(!CAT_OK){pendingPV=id;return}r
     t.finished.finally(()=>{const f=$('#pgFirst');if(f)f.style.viewTransitionName='';pv.classList.remove('nt')});return}
   openLayer({pv:id})}
 let pvIO=null;
-function showProduct(id){const p=byId[id];if(!p){if(!CAT_OK){pendingPV=id;return}closeLayer('pv');return}curP=p;UI.pv=id;sel={size:null,opt:null,vr:null,q:1};
+function showProduct(id){const p=byId[id];if(!p){if(!CAT_OK){pendingPV=id;return}closeLayer('pv');return}curP=p;UI.pv=id;sel={size:null,opt:null,vr:null,q:1};px('ViewContent',{content_ids:[String(p.id)],content_type:'product',content_name:p.brand+' '+p.name,value:p.price});
   const pv=$('#pv');pv.innerHTML=productHTML(p);pv.scrollTop=0;pv.classList.remove('sc','bar');
   void pv.offsetWidth;pv.classList.add('on');
   $('#pvBack').onclick=()=>closeLayer('pv');$('#pvLogo').onclick=e=>{e.preventDefault();irAlInicio()};$('#pvBag').onclick=()=>openBag();
@@ -1424,7 +1429,7 @@ function addToBag(p,s,fromImg,buyNow){
   const q=Math.max(1,Math.min(9,s.q||1));
   const line={id:p.id,q,sizeId:s.size?s.size.id:'',sizeName:s.size?s.size.nombre:'',optId:s.opt?s.opt.id:'',optName:s.opt?s.opt.nombre:'',vrId:s.vr?s.vr.id:'',vrName:s.vr?s.vr.nombre:''};
   const ex=BAG.find(i=>lineKey(i)===lineKey(line));if(ex){ex.q=Math.min(9,buyNow?Math.max(ex.q,q):ex.q+q)}else BAG.push(line);
-  dView=buyNow?'form':'bag';saveBag();
+  dView=buyNow?'form':'bag';saveBag();px('AddToCart',{content_ids:[String(p.id)],content_type:'product',content_name:p.brand+' '+p.name,value:linePrice(line)*q,num_items:q});
   const target=UI.pv?$('#pvBag'):$('#bagBtn');
   if(buyNow){irAPagar();return}
   flyTo(fromImg,target,()=>{target.classList.remove('bump');void target.offsetWidth;target.classList.add('bump')});
